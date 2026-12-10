@@ -1,3 +1,19 @@
+# Perry’s A094802 conjecture on the least factorial index for a prefix least common multiple
+
+## Original statement
+
+For each natural number $n \ge 5$, let $L_n = \operatorname{lcm}(1,2,\ldots,n)$. Show that the least natural number $k$ for which $L_n \mid k!$ is the largest prime at most $n$.
+
+## Source or original work
+
+Jon Perry, The On-Line Encyclopedia of Integer Sequences, A094802 (2004), entry definition and COMMENTS. https://oeis.org/A094802
+
+## Definitions and assumptions
+
+The bound is $n \ge 5$. The condition $L_n \mid k!$ means that every integer from $1$ through $n$ divides $k!$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
