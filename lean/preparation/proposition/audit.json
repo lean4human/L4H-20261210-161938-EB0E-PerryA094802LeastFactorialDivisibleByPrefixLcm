@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first covered case is n=5. The sequence value a(4)=4 belongs to the excluded initial values.",
+      "clause": "index-range",
+      "conclusion": "The range condition governs the equality of the least factorial index with the largest prime for all such n.",
+      "definitions": "The OEIS input n is the sequence index, and Lean expresses this input with the type of natural numbers.",
+      "dependencies": "The range uses the natural-number order from Mathlib, with a literal lower bound present in the source claim.",
+      "hypotheses": "The COMMENTS rule begins after n=4. For an integer index this gives the inclusive hypothesis 5 ≤ n.",
+      "nonvacuity": "At n=5 the prime p=5 satisfies all prime hypotheses. More generally a largest prime exists in the finite prefix containing 2.",
+      "quantifiers": "For every n in the natural numbers, the target considers every p in the natural numbers under the stated prime conditions.",
+      "scope_and_credit": "The heading and COMMENTS of Jon Perry’s OEIS entry supply the sequence and the threshold for this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint n is included. A natural index k=0 would give factorial one, which is inadmissible because the interval contains 2.",
+      "clause": "prefix-divisibility",
+      "conclusion": "A k belongs to the Lean set exactly when every integer from one through n divides k factorial. The divisor is the prefix least common multiple.",
+      "definitions": "Nat.lcmUpto n is the least common multiple of the positive integers through n. Its divisibility into Nat.factorial k is equivalent to divisibility by each integer in that interval.",
+      "dependencies": "Mathlib supplies Nat.lcmUpto and Nat.factorial. The fixed proof unfolds Nat.lcmUpto over Finset.Icc 1 n, and its attainment lemma uses Finset.lcm_dvd_iff.",
+      "hypotheses": "The interval begins at one and ends at n, inclusive, with n at least five for the conjecture.",
+      "nonvacuity": "The set of admissible indices contains k=n because each positive integer at most n divides n factorial.",
+      "quantifiers": "For each fixed admissible n the divisibility predicate applies to every natural factorial index k.",
+      "scope_and_credit": "The OEIS heading defines Perry’s sequence by this predicate. The frozen assumptions state its least-common-multiple formulation explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=5 the maximal prime is 5. At n=6 it is 5, as illustrated by the source example a(6)=5.",
+      "clause": "largest-prime",
+      "conclusion": "For prime n the selected p is n. For composite n the selected p is the previous prime, which expresses the two cases in COMMENTS.",
+      "definitions": "Nat.Prime p, p ≤ n and the universal inequality for q jointly characterize the largest prime at most n.",
+      "dependencies": "The formulation uses the Mathlib natural prime predicate and order. The finite maximum characterization accounts for existence of the selected index.",
+      "hypotheses": "The three conditions on p apply under n ≥ 5. Primality is required for p and for each q tested by maximality.",
+      "nonvacuity": "The finite set of primes at most n contains 2 throughout the covered range. Its maximum exists and is unique by antisymmetry.",
+      "quantifiers": "The target quantifies over p and requires that for every natural prime q at most n, q is at most p.",
+      "scope_and_credit": "Both branches of the sole OEIS conjecture sentence describe this one selection rule. The fixed Trureturing theorem uses the same three conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first case n=5 is included. The entry example n=6 uses the witness 5 factorial = 120, divisible by every integer from one through six.",
+      "clause": "attainment-and-minimality",
+      "conclusion": "The prefix least common multiple divides p factorial and every admissible k is at least p. Thus the least index equals the specified largest prime.",
+      "definitions": "IsLeast gives membership of p in the admissible set and the comparison p ≤ k with each member k.",
+      "dependencies": "The fixed Trureturing result supplies both components of IsLeast. Its prefix divisibility lemma supplies the membership component used in the proof.",
+      "hypotheses": "The obligations use n ≥ 5 together with the primality, upper bound and maximality of p, preserving the two cases in COMMENTS.",
+      "nonvacuity": "The qualifying prime exists for each covered n, and membership at p in the conclusion directly supplies a witness for the least index.",
+      "quantifiers": "For every n and p satisfying the target hypotheses, the lower bound holds for every natural k satisfying the divisibility predicate.",
+      "scope_and_credit": "Perry’s A094802 claims the exact index. The later fixed result proves the entire claim over the frozen range, with separate credit for Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c4fcaa954d2e7ff2018de561ab61f4f393535c8597d6a532bc97217849fd4a59",
+  "repository": "lean4human/L4H-20261210-161938-EB0E-PerryA094802LeastFactorialDivisibleByPrefixLcm",
+  "reviewer_operation": "site-review-eWI1RoINjJ53jJsC3bKCS0iwO1gzu-0bUak5kij6Wzg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete A094802 entry was checked at the recorded HTML digest. The heading defines the sequence and the sole COMMENTS paragraph gives one conjecture, covering prime n and composite n with the same largest-prime rule. The offset, example, programs, cross-references and attribution give context. The frozen statement and assumptions cover the input range, the admissibility condition, the designated prime and both least-index obligations. The Lean target expresses all four and the later fixed proof covers the same range and direction.",
+  "source_digest": "1407b36adf740e1dad662ad84dfbfcf8ca92ddd232e75021eb9a2c2b7f7caafe",
+  "target_id": "proposition"
+}
