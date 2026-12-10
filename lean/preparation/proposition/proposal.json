@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n \\ge 5$",
+      "id": "index-range",
+      "lean_fragment": "  ∀ (n p : ℕ),\n    5 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bound is $n \\ge 5$. The condition $L_n \\mid k!$ means that every integer from $1$ through $n$ divides $k!$.",
+      "id": "prefix-divisibility",
+      "lean_fragment": "    IsLeast {k : ℕ | Nat.lcmUpto n ∣ Nat.factorial k} p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the least natural number $k$ for which $L_n \\mid k!$ is the largest prime at most $n$.",
+      "id": "largest-prime",
+      "lean_fragment": "    Nat.Prime p →\n    p ≤ n →\n    (∀ q : ℕ, Nat.Prime q → q ≤ n → q ≤ p) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the least natural number $k$ for which $L_n \\mid k!$ is the largest prime at most $n$.",
+      "id": "attainment-and-minimality",
+      "lean_fragment": "    IsLeast {k : ℕ | Nat.lcmUpto n ∣ Nat.factorial k} p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f001a5ec8e53a807d80ceed918e899136f11589f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the largest prime by primality, an inclusive upper bound and maximality, then asserts that its factorial is admissible and its index is least.",
+      "credit": "Jon Perry posed the conjecture in OEIS A094802 in 2004. The fixed Trureturing theorem supplies a later Lean proof of the full conjecture.",
+      "motivation": "Perry’s formula would evaluate the Kempner function at the least common multiple of the first n positive integers using the largest prime up to n.",
+      "statement": "For each natural number $n \\ge 5$, let $L_n = \\operatorname{lcm}(1,2,\\ldots,n)$. Show that the least natural number $k$ for which $L_n \\mid k!$ is the largest prime at most $n$.",
+      "title": "Perry’s A094802 conjecture on the least factorial index for a prefix least common multiple"
+    },
+    "zh": {
+      "contribution": "Lean 将所求下标刻画为不超过 n 的最大素数，再要求该下标的阶乘满足整除条件，且该下标小于等于每个可行下标。",
+      "credit": "Jon Perry 于 2004 年在 OEIS A094802 提出猜想。所引 Trureturing 固定声明给出了整个猜想的 Lean 证明。",
+      "motivation": "该猜想用不超过 n 的最大素数给出 Kempner 函数在前 n 个正整数的最小公倍数处的值。",
+      "statement": "对每个满足 $n \\ge 5$ 的自然数 $n$，令 $L_n = \\operatorname{lcm}(1,2,\\ldots,n)$。证明使 $L_n \\mid k!$ 成立的最小自然数 $k$ 等于不超过 $n$ 的最大素数。",
+      "title": "佩里关于前缀最小公倍数的最小阶乘下标的猜想（A094802）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161938-EB0E-PerryA094802LeastFactorialDivisibleByPrefixLcm",
+  "review_scope": {
+    "boundary_cases": "The bound includes n=5 and excludes n=4, for which the entry lists a(4)=4. On the stated range, 2 divides the prefix least common multiple and hence the index k=0 with factorial one is inadmissible.",
+    "correspondence": {
+      "conclusion": "IsLeast asserts that the specified p belongs to the set of admissible factorial indices and that p ≤ k for every member k of that set.",
+      "correspondence": "The prefix least common multiple divides a factorial exactly when every element of the prefix divides it. For prime n the maximal prime is n, and for composite n it is the previous prime.",
+      "definitions": "Nat.lcmUpto n is the least common multiple over the closed interval from one through n. Nat.factorial k is k factorial, and Nat.Prime p and maximality specify the prime index.",
+      "hypotheses": "The target ranges over natural n with 5 ≤ n and over natural p satisfying primality, p ≤ n, and q ≤ p for every prime q ≤ n.",
+      "reviewer": "site-review-eWI1RoINjJ53jJsC3bKCS0iwO1gzu-0bUak5kij6Wzg",
+      "scope": "The heading and the sole COMMENTS sentence form one conjecture. The claim covers every n from five onward and asks for the exact least index at those inputs.",
+      "source_statement": "The A094802 entry heading defines a(n) as the smallest index whose factorial is divisible by every integer from one through n. The COMMENTS paragraph conjectures the largest-prime formula after n=4."
+    },
+    "dependencies": "The frozen target imports Mathlib for natural primality, least common multiples, factorials and IsLeast. The later fixed theorem is used by the separate proof submission.",
+    "domains": "The Lean variables n, p, q and k range over natural numbers. The prefix is the inclusive positive interval from one through n.",
+    "nonvacuity": "For n ≥ 5 the primes at most n form a finite set containing 2, so they have a unique largest element. The admissible factorial indices also contain n, since each positive integer through n divides n factorial.",
+    "preparer": "site-publication-f001a5ec8e53a807d80ceed918e899136f11589f",
+    "reviewer": "site-review-eWI1RoINjJ53jJsC3bKCS0iwO1gzu-0bUak5kij6Wzg",
+    "source_sha256": "1407b36adf740e1dad662ad84dfbfcf8ca92ddd232e75021eb9a2c2b7f7caafe",
+    "target_digest": "9a7ca0dcc306de553eaf3830ce55160980601c9f77b077cd3b10ebf0501af203"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jon Perry"
+    ],
+    "locator": "A094802, COMMENTS, sole paragraph beginning “It is conjectured that after”. The entry heading defines the sequence.",
+    "path": "README.md",
+    "prior_credit": "Jon Perry proposed the conjecture in OEIS A094802 (2004). The cited Trureturing theorem proves the full conjecture for every natural number in its stated range.",
+    "revision": "f001a5ec8e53a807d80ceed918e899136f11589f",
+    "sha256": "1407b36adf740e1dad662ad84dfbfcf8ca92ddd232e75021eb9a2c2b7f7caafe"
+  },
+  "source_digest": "1407b36adf740e1dad662ad84dfbfcf8ca92ddd232e75021eb9a2c2b7f7caafe",
+  "sources": {
+    "README.md": {
+      "sha256": "1407b36adf740e1dad662ad84dfbfcf8ca92ddd232e75021eb9a2c2b7f7caafe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n p : ℕ),\n    5 ≤ n →\n    Nat.Prime p →\n    p ≤ n →\n    (∀ q : ℕ, Nat.Prime q → q ≤ n → q ≤ p) →\n    IsLeast {k : ℕ | Nat.lcmUpto n ∣ Nat.factorial k} p\n",
+    "state": "preparing",
+    "target_digest": "9a7ca0dcc306de553eaf3830ce55160980601c9f77b077cd3b10ebf0501af203"
+  },
+  "target_id": "proposition"
+}
