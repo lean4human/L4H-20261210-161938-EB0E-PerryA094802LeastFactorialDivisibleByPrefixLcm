@@ -24,6 +24,30 @@
           "value": "该公式给出了 Kempner 函数在正整数初始区间的最小公倍数处的值，只需知道区间内的最大素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound includes n=5 and excludes n=4, for which the entry lists a(4)=4. On the stated range, 2 divides the prefix least common multiple and hence the index k=0 with factorial one is inadmissible.",
+        "correspondence": {
+          "conclusion": "IsLeast asserts that the specified p belongs to the set of admissible factorial indices and that p ≤ k for every member k of that set.",
+          "correspondence": "The prefix least common multiple divides a factorial exactly when every element of the prefix divides it. For prime n the maximal prime is n, and for composite n it is the previous prime.",
+          "definitions": "Nat.lcmUpto n is the least common multiple over the closed interval from one through n. Nat.factorial k is k factorial, and Nat.Prime p and maximality specify the prime index.",
+          "hypotheses": "The target ranges over natural n with 5 ≤ n and over natural p satisfying primality, p ≤ n, and q ≤ p for every prime q ≤ n.",
+          "reviewer": "site-review-eWI1RoINjJ53jJsC3bKCS0iwO1gzu-0bUak5kij6Wzg",
+          "scope": "The heading and the sole COMMENTS sentence form one conjecture. The claim covers every n from five onward and asks for the exact least index at those inputs.",
+          "source_statement": "The A094802 entry heading defines a(n) as the smallest index whose factorial is divisible by every integer from one through n. The COMMENTS paragraph conjectures the largest-prime formula after n=4."
+        },
+        "dependencies": "The frozen target imports Mathlib for natural primality, least common multiples, factorials and IsLeast. The later fixed theorem is used by the separate proof submission.",
+        "domains": "The Lean variables n, p, q and k range over natural numbers. The prefix is the inclusive positive interval from one through n.",
+        "evidence": {
+          "audit_sha256": "1b7747842debfd66f19f2e9180f4d6088bbc53a5a8bbf6770330d1d9a12bc670",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c4fcaa954d2e7ff2018de561ab61f4f393535c8597d6a532bc97217849fd4a59"
+        },
+        "nonvacuity": "For n ≥ 5 the primes at most n form a finite set containing 2, so they have a unique largest element. The admissible factorial indices also contain n, since each positive integer through n divides n factorial.",
+        "preparer": "site-publication-f001a5ec8e53a807d80ceed918e899136f11589f",
+        "reviewer": "site-review-eWI1RoINjJ53jJsC3bKCS0iwO1gzu-0bUak5kij6Wzg",
+        "source_sha256": "1407b36adf740e1dad662ad84dfbfcf8ca92ddd232e75021eb9a2c2b7f7caafe",
+        "target_digest": "9a7ca0dcc306de553eaf3830ce55160980601c9f77b077cd3b10ebf0501af203"
+      },
       "source": {
         "authors": [
           "Jon Perry"
@@ -34,7 +58,7 @@
         "revision": "f001a5ec8e53a807d80ceed918e899136f11589f",
         "sha256": "1407b36adf740e1dad662ad84dfbfcf8ca92ddd232e75021eb9a2c2b7f7caafe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9a7ca0dcc306de553eaf3830ce55160980601c9f77b077cd3b10ebf0501af203"
     }
   }
